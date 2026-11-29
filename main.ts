@@ -469,10 +469,11 @@ for (const m of MOVES2) IN_MOVES2[m] = 1;
 
 /**
  * Nodes of search allowed per cube. The whole set's wall is budgeted by work,
- * never by the clock: at ~20M nodes a second, 50M nodes a cube is ~25 seconds
- * for the set of 10 on one CPU, well inside the 60-second wall.
+ * never by the clock: 25M nodes a cube measured ~12 seconds for the set of 10
+ * on one local CPU, a wide margin inside the 60-second wall even if the
+ * grading CPU is several times slower.
  */
-const NODE_BUDGET = 50000000;
+const NODE_BUDGET = 25000000;
 /** Longest solution the search accepts (the baseline stops at 22). */
 const MAX_LENGTH = 22;
 

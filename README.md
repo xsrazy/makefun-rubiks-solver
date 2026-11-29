@@ -20,12 +20,12 @@ Herbert Kociemba's two-phase algorithm, written from scratch in one file
   plus slice permutation and parity tables.
 - Unlike the house baseline, which stops at its first solution of at most 22
   moves, this solver **keeps searching after its first solution** and returns
-  the shortest total it finds within a fixed node budget (50M nodes per cube),
+  the shortest total it finds within a fixed node budget (25M nodes per cube),
   so the answer is the best two-phase solution the budget reaches.
 
 The search counts nodes, never the wall clock, so two runs on the same set
-write byte-identical outputs. The whole set of 10 cubes takes about 27 seconds
-on one CPU, inside the 60-second wall.
+write byte-identical outputs. The whole set of 10 cubes takes about 15 seconds
+on one CPU, inside the 60-second wall with a wide margin.
 
 ## Run it
 
@@ -45,6 +45,6 @@ On the kit's practice set (10 cubes, par 14-16):
 | | score | mean length |
 | --- | --- | --- |
 | House baseline (two-phase 1.0.0) | 564,967 | 21.7 moves |
-| This solver | **670,078** | 19.5 moves |
+| This solver | **662,198** | 19.5 moves |
 
 Every instance answered, all 10 solutions valid.
